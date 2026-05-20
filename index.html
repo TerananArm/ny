@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💙 มีเรื่องสำคัญอยากบอก</title>
+    <meta name="description" content="มีเรื่องสำคัญอยากบอกเธอ...">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700;800;900&family=Sarabun:wght@300;400;500&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=8">
+</head>
+
+<body>
+
+    <!-- ✨ Floating Particles Container -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Floating decorative elements -->
+    <div class="floating-deco"><img src="olivia_cute.gif" alt=""></div>
+    <div class="floating-deco"><img src="olivia_wave.gif" alt=""></div>
+    <div class="floating-deco"><img src="olivia_design.gif" alt=""></div>
+
+    <!-- ✨ Screen 1: Loading Screen -->
+    <div id="screen-loading" class="screen active">
+        <div class="loading-container fp-card-loading">
+            <div class="melody-wrapper">
+                <img src="olivia_design.gif" alt="Olivia" class="melody-img">
+            </div>
+
+            <h1 class="loading-title" id="loading-title">Loading......</h1>
+
+            <p class="loading-subtext">กำลังเตรียมอะไรบางอย่างให้เธออยู่เลยนะ...</p>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-glow"></div>
+                </div>
+            </div>
+
+            <p class="tap-to-continue" id="tap-to-continue">แตะเพื่อข้ามหน้าต่อไป</p>
+        </div>
+    </div>
+
+    <!-- 🔒 Screen 2: Fingerprint Scanner -->
+    <div id="screen-fingerprint" class="screen">
+        <div class="fp-card glass-card">
+            <div class="fp-character">
+                <img src="olivia_wave.gif" alt="Olivia" class="fp-character-img">
+            </div>
+
+            <h1 class="fp-title reveal-text">มีเรื่องสำคัญอยากถาม💙</h1>
+            <p class="fp-subtitle reveal-text" style="--delay: 0.3s">ตั้งแต่มีเธอทุกวันมันดูน่ารักขึ้นแบบไม่รู้ตัว<br>เลยอยากถามจากใจจริงเลยว่า...</p>
+            <p class="fp-instruction reveal-text" style="--delay: 0.6s">ถ้าอยากฟังคำถามนี้ต่อ<br>ลงนามด้วยการสแกนนิ้วตรงนี้เลยนะ 🤫</p>
+
+            <div class="fingerprint-area" id="fingerprint-area">
+                <div class="fp-bracket fp-bracket-tl"></div>
+                <div class="fp-bracket fp-bracket-tr"></div>
+                <div class="fp-bracket fp-bracket-bl"></div>
+                <div class="fp-bracket fp-bracket-br"></div>
+                <div class="fp-heart fp-heart-1"><img src="olivia_cute.gif" alt=""></div>
+                <div class="fp-heart fp-heart-2"><img src="olivia_wave.gif" alt=""></div>
+                <div class="fp-heart fp-heart-3"><img src="olivia_design.gif" alt=""></div>
+                <img src="real_fingerprint.png" alt="Fingerprint" class="fp-icon-real" id="real-fingerprint">
+                <div class="scan-line" id="scan-line"></div>
+                <div class="fp-ripple" id="fp-ripple"></div>
+            </div>
+
+            <div class="fp-progress-container" id="fp-progress-container">
+                <div class="fp-progress-bar" id="fp-progress-bar"></div>
+            </div>
+            <p class="fp-status" id="fp-status"></p>
+        </div>
+    </div>
+
+    <!-- 💌 Screen 2.5: Reasons Why I Like You -->
+    <div id="screen-reasons" class="screen">
+        <div class="reasons-container glass-card">
+            <h1 class="reasons-main-title">ก่อนจะถาม... อยากให้รู้ว่า 💙</h1>
+            
+            <div class="reason-slideshow" id="reason-slideshow">
+                <!-- Slides injected by JS -->
+            </div>
+
+            <div class="reason-dots" id="reason-dots">
+                <!-- Dots injected by JS -->
+            </div>
+
+            <button class="reason-next-btn" id="reason-next-btn">ถัดไป →</button>
+        </div>
+    </div>
+
+    <!-- 💌 Screen 3: Question -->
+    <div id="screen-message" class="screen">
+        <div class="msg-container">
+            <div class="msg-card glass-card">
+                <div class="msg-sparkles">
+                    <span><img src="olivia_cute.gif" alt=""></span>
+                    <span><img src="olivia_wave.gif" alt=""></span>
+                    <span><img src="olivia_design.gif" alt=""></span>
+                </div>
+                <div class="msg-character">
+                    <img src="olivia_cute.gif" alt="Olivia" class="msg-character-img">
+                </div>
+
+                <h1 class="msg-title" id="msg-title"></h1>
+                <p class="msg-subtitle" id="msg-subtitle"></p>
+
+                <div class="msg-buttons" id="msg-buttons">
+                    <button class="btn-yes" id="btn-yes">
+                        <span class="btn-text">เป็น 💙</span>
+                        <span class="btn-sparkle">✨</span>
+                    </button>
+                    <button class="btn-no" id="btn-no">ไม่เป็น</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🎉 Screen 4: Success -->
+    <div id="screen-success" class="screen">
+        <div class="success-container glass-card">
+            <div class="success-hearts-burst" id="hearts-burst"></div>
+            
+            <div class="success-character">
+                <img src="olivia_yes.gif" alt="Olivia Yes!" class="success-character-img">
+            </div>
+
+            <h1 class="success-title" id="success-title"></h1>
+
+            <div class="success-message" id="success-message">
+                <p id="success-text-1"></p>
+                <p id="success-text-2"></p>
+            </div>
+
+            <div class="success-date" id="success-date">
+                <span class="date-label">วันที่เราเริ่มต้น</span>
+                <span class="date-value" id="date-value"></span>
+            </div>
+
+            <div class="success-promise">
+                <div class="promise-heart">💙</div>
+                <p class="promise-text">สัญญาว่าจะดูแลเธอให้ดีที่สุดนะ</p>
+            </div>
+        </div>
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <audio id="bg-music" src="bg_music.mp3" preload="auto" loop></audio>
+    <audio id="success-music" src="oggy_remix.mp3" preload="auto" loop></audio>
+
+    <script src="script.js?v=8"></script>
+</body>
+
+</html>
